@@ -1,0 +1,58 @@
+<div class="container mt-5">
+
+  <h1>{{ id ? 'Modifier' : 'Ajouter' }} une Assurance</h1>
+
+  <form (ngSubmit)="save()">
+    <div class="mb-3">
+      <label class="form-label">Libelle</label>
+      <input
+        type="text"
+        class="form-control"
+        name="libelle"
+        [(ngModel)]="assurance.libelle"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Montant</label>
+      <input
+        type="number"
+        class="form-control"
+        name="montant"
+        [(ngModel)]="assurance.montant"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Bonus</label>
+      <input
+        type="number"
+        class="form-control"
+        name="bonus"
+        [(ngModel)]="assurance.bonus"
+        required
+      />
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Type d'assurance</label>
+      <select
+        class="form-select"
+        name="type_assurance_id"
+        [(ngModel)]="assurance.type_assurance_id"
+        required
+      >
+        <option [ngValue]="null" disabled>-- Choisir un type --</option>
+        @for (t of tabType(); track t.id) {
+          <option [ngValue]="t.id">{{ t.libelle }}</option>
+        }
+      </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a class="btn btn-secondary ms-2" routerLink="/assurance">Annuler</a>
+  </form>
+
+</div>

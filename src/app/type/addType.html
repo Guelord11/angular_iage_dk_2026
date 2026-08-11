@@ -1,0 +1,21 @@
+<div class="container mt-5">
+
+  <h1>{{ id ? 'Modifier' : 'Ajouter' }} un Type</h1>
+
+  <form (ngSubmit)="save()">
+    <div class="mb-3">
+      <label class="form-label">Libelle</label>
+      <input
+        type="text"
+        class="form-control"
+        name="libelle"
+        [(ngModel)]="type.libelle"
+        required
+      />
+    </div>
+
+    <button type="submit" class="btn btn-success">Enregistrer</button>
+    <a class="btn btn-secondary ms-2" routerLink="/type">Annuler</a>
+  </form>
+
+</div>

@@ -1,10 +1,16 @@
 import { Routes } from '@angular/router';
-import { Product } from './product/product';
-import { AddProduct } from './product/Addproduct';
+import { Assurance } from './assurance/assurance';
+import { addAssurance } from './assurance/addAssurance';
+import { Type } from './type/type';
+import {addType } from './type/addType';
 
 export const routes: Routes = [
-  {path: '', redirectTo: 'product', pathMatch: 'full'},
+  { path: '', redirectTo: 'assurance', pathMatch: 'full' },
 
-  {path : "product", component: Product},
-  {path: "addProduct", component: AddProduct},
+  { path: 'assurance', component: Assurance },
+  { path: 'addAssurance', component: addAssurance },
+  { path: 'editAssurance/:id', component: addAssurance },
+  { path: 'type', component: Type },
+  { path: 'addType', component: addType },
+  { path: 'editType/:id', component: addType },
 ];

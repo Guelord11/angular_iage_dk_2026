@@ -1,28 +1,39 @@
-import { Component, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { AssuranceModel } from '../models/assurance-model';
+import { AssuranceService } from '../services/assurance-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-assurance',
-  imports: [FormsModule],
+  imports: [RouterLink],
   templateUrl: './assurance.html',
   styleUrl: './assurance.css',
 })
 export class Assurance {
-  nom = signal('DIOP');
-  prenom = signal('Abdou');
-  age = signal(20);
-  verif = signal(true);
+  tabAssurance = signal<AssuranceModel[]>([]);
+  //Injection
+  /*public constructor(public http: HttpClient ) {
 
-  tabPerso = signal([
-    { id: 1, titre: 'Premier article'},
-    { id: 2, titre: 'Deuxieme article' },
-    { id: 3, titre: 'Trois article' },
-    { id: 4, titre: 'Quatre article' },
-  ]);
+  }*/
 
-  constructor() {}
+  private assuranceService = inject(AssuranceService);
 
-  print() {
-    alert(this.nom + ' ' + this.prenom + ' ' + this.age);
+  //constructeur
+  ngOnInit() {
+    this.getAll();
+  }
+
+  getAll() {
+    this.assuranceService.getAll().subscribe((res) => {
+      this.tabAssurance.set(res);
+      console.log(res);
+    });
+  }
+
+  delete(id: number): void {
+    this.assuranceService.delete(id).subscribe((res) => {
+      this.getAll();
+    });
   }
 }

@@ -1,1 +1,22 @@
-<p>type works!</p>
+<div class="container mt-5">
+
+  <a class="btn btn-success" routerLink="/addType">Add</a>
+  <table class="table table-striped">
+    <tr>
+      <td>ID</td>
+      <td>Libelle</td>
+    </tr>
+
+    @for ( t of tabType(); track  t.id) {
+      <tr>
+        <td>{{t.id}}</td>
+        <td>{{t.libelle}}</td>
+        <td>
+          <button (click)="delete(t.id)" class="btn btn-danger">Delete</button>
+          <a [routerLink]="['/editType', t.id]" class="btn btn-primary">Update</a>
+        </td>
+      </tr>
+    }
+  </table>
+
+</div>

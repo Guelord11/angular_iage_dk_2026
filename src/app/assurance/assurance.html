@@ -1,29 +1,30 @@
-<p>assurance works!</p>
+<div class="container mt-5">
 
+  <a class="btn btn-success" routerLink="/addAssurance">Add</a>
+  <table class="table table-striped">
+    <tr>
+      <td>ID</td>
+      <td>Libelle</td>
+      <td>Montant</td>
+      <td>Bonus</td>
+      <td>Type</td>
+    </tr>
 
-<h1> {{nom()}} </h1>
-<p>{{prenom()}}</p>
-<p>{{age()}}</p>
-
-
-<button (click)="print()"  >Salut</button>
-
-<input type="text" [(ngModel)]="nom" >
-
-
-<table>
-
-  @if (verif()){
-    <p>True</p>
-  } @else {
-    <p>False</p>
-  }
-
-  @for ( a of tabPerso(); track  a.id) {
+    @for ( a of tabAssurance(); track  a.id) {
       <tr>
         <td>{{a.id}}</td>
-        <td>{{a.titre}}</td>
+        <td>{{a.libelle}}</td>
+        <td>{{a.montant}}</td>
+        <td>{{a.bonus}}</td>
+        <td>{{a.type_assurance?.libelle}}</td>
+        <td>
+          <button (click)="delete(a.id)" class="btn btn-danger">Delete</button>
+          <a [routerLink]="['/editAssurance', a.id]" class="btn btn-primary">Update</a>
+        </td>
       </tr>
-  }
+    }
+  </table>
 
-</table>
+
+
+</div>
